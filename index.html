@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لوحة الموارد البشرية | Osama Alzalabni</title>
-<meta name="claude:search" content="لوحة تحكم بالعربية للموارد البشرية في المنشآت السعودية: يرفع المستخدم ملف الموظفين (Excel أو CSV) فتحسب الأداة داخل المتصفح نسبة السعودة والتكلفة الشهرية الكاملة والتزام نهاية الخدمة ورصيد الإجازات، وتعرض تنبيهات العقود والإقامات وتوزيع الأقسام والرواتب، مع محاكي سعودة وتقرير قابل للطباعة. تصميم أبيض وأسود مع أزرق وبرتقالي.">
+<title>لوحة الموارد البشرية</title>
+<meta name="claude:search" content="لوحة تحكم بالعربية للموارد البشرية في المنشآت السعودية: يرفع المستخدم ملف Excel للموظفين بأي ترتيب أعمدة فتتعرف عليه اللوحة وتحسب داخل المتصفح السعودة والتكلفة الكاملة والتزامات نهاية الخدمة والإجازات، مع تنبيهات العقود والإقامات ومحاكي سعودة وإعدادات قابلة للتعديل وحفظ محلي. تصميم أبيض وأسود مع أزرق وبرتقالي.">
 <meta name="description" content="ارفع ملف موظفيك وتطلع لك لوحة كاملة: السعودة، التكلفة الحقيقية، التزامات نهاية الخدمة والإجازات، وتنبيهات العقود والإقامات. بياناتك ما تطلع من جهازك.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="لوحة الموارد البشرية">
@@ -49,7 +49,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,label:focus-within
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="app">
-<div class="top"><b dir="ltr">Osama Alzalabni</b><span>أدوات الموارد البشرية</span></div>
+<div class="top"><b>لوحة الموارد البشرية</b><span id="ver"></span></div>
 <header class="hero">
  <div><h1>لوحة الموارد البشرية</h1><p>ارفع ملف موظفيك، وتطلع لك صورة المنشأة كاملة: السعودة، والتكلفة الحقيقية، والالتزامات المالية، والتنبيهات اللي لازم تتصرف فيها الحين.</p></div>
  <div class="acts">
@@ -58,7 +58,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,label:focus-within
   <button class="btn" id="prn">اطبع التقرير</button>
  </div>
 </header>
-<div class="src" id="src"><span class="pill">بيانات تجريبية</span><span>تعرض اللوحة الآن 42 موظفاً وهمياً. ارفع ملفك، وكل الحسابات تتم داخل متصفحك ولا تُرسل بياناتك لأي جهة.</span></div>
+<div id="buy"></div><div class="src" id="src"><span class="pill">بيانات تجريبية</span><span>تعرض اللوحة الآن 42 موظفاً وهمياً. ارفع ملف Excel بأي ترتيب أعمدة، وتتعرف عليه اللوحة تلقائياً. بياناتك تنحفظ في جهازك فقط ولا تُرسل لأي جهة.</span></div>
 
 <style>
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
@@ -165,7 +165,17 @@ tr:hover td{background:var(--soft)}
  <div class="tb"><input id="q" type="search" placeholder="ابحث بالاسم أو القسم أو المسمى…" aria-label="بحث"><select id="fd" aria-label="القسم"></select><select id="fn" aria-label="الجنسية"><option value="">الكل</option><option value="sa">سعودي</option><option value="nsa">غير سعودي</option></select></div>
  <div class="scroll"><table><thead><tr id="th"></tr></thead><tbody id="tbd"></tbody></table></div>
 </section>
-<footer class="foot"><span>إعداد <b dir="ltr">Osama Alzalabni</b></span><span>أداة إرشادية ولا تُعد استشارة قانونية أو مالية. نسب التأمينات والرسوم السارية في ديسمبر 2026. احتساب نطاقات النهائي يكون من منصة قوى.</span></footer>
+<style>
+.cfg{margin-top:12px}.cfg summary{cursor:pointer;font-weight:700;padding:4px 0}
+.cg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
+.cg label{display:grid;gap:4px;font-size:12px;color:var(--mut)}
+.cg input{min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:0 10px;font-size:16px}
+@media(max-width:900px){.cg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.buy{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--ink);color:var(--bg);border-radius:16px;padding:16px 18px;margin-bottom:12px}
+.buy a{background:var(--acc);color:#fff;text-decoration:none;border-radius:12px;padding:10px 16px;font-weight:700}
+</style>
+<details class="panel cfg" id="cfgP"><summary>الإعدادات: نسب التأمينات والرسوم</summary><p class="sub" style="margin-top:8px">لو تغيّرت النسب النظامية، عدّلها هنا وتنحسب كل الأرقام من جديد.</p><div class="cg" id="cg"></div><button class="btn" id="cfgR" style="margin-top:12px">رجّع القيم الافتراضية</button> <button class="btn" id="clr" style="margin-top:12px">امسح بيانات الموظفين المحفوظة</button></details>
+<footer class="foot"><span>أداة إرشادية ولا تُعد استشارة قانونية أو مالية. نسب التأمينات والرسوم السارية في ديسمبر 2026. احتساب نطاقات النهائي يكون من منصة قوى.</span></footer>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -175,7 +185,11 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf=n=>Math.round(n).toLocaleString('en-US');
 const today=new Date();today.setHours(0,0,0,0);
-const DAY=864e5,CAP=45000,ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const FULL=false,LIMIT=10,WA='966532036012',SK='hrdash.v1';
+const DEF={pNew:10,pOld:9,saned:0.75,haz:2,levyHi:800,levyLo:700,iqama:650,permit:100,nitaq:4000,cap:45000};
+const CL={pNew:'المعاشات للنظام الجديد %',pOld:'المعاشات للنظام القديم %',saned:'ساند %',haz:'الأخطار المهنية %',levyHi:'المقابل المالي (الوافدون أكثر)',levyLo:'المقابل المالي (الوافدون أقل)',iqama:'تجديد الإقامة سنوياً',permit:'رخصة العمل سنوياً',nitaq:'حد الأجر لنطاقات',cap:'سقف الأجر للتأمينات'};
+let CFG={...DEF};try{Object.assign(CFG,JSON.parse(localStorage.getItem(SK+'.cfg')||'{}'))}catch(e){}
+const DAY=864e5,ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const addD=(d,n)=>new Date(d.getTime()+n*DAY);
 const COLS=[['name','الاسم'],['dept','القسم'],['title','المسمى'],['nat','الجنسية'],['gender','الجنس'],['start','تاريخ المباشرة'],['cend','نهاية العقد'],['iqama','انتهاء الإقامة'],['probEnd','نهاية التجربة'],['basic','الأساسي'],['housing','السكن'],['transport','النقل'],['other','بدلات أخرى'],['gosi','نظام التأمينات'],['leave','رصيد الإجازة']];
 
@@ -209,19 +223,19 @@ function prep(rows){
  return rows.filter(r=>r.name||r.basic).map(r=>{
   const sa=/سعودي/.test(r.nat)&&!/غير/.test(r.nat)||/^sa/i.test(r.nat||'');
   const B=num(r.basic),H=num(r.housing),T=num(r.transport),O=num(r.other),G=B+H+T+O,st=dt(r.start);
-  const y=st?Math.max(0,(today-st)/DAY/365.25):0,base=Math.min(B+H,CAP);
-  const gr=sa?(/قديم|old/i.test(r.gosi||'')?.1175:.1275):.02;
-  return {...r,sa,B,H,T,O,G,st,y,base,gosiCo:base*gr,gosiEm:sa?base*(/قديم|old/i.test(r.gosi||'')?.0975:.1075):0,
-   eos:G*(Math.min(y,5)*.5+Math.max(y-5,0)),leaveL:num(r.leave)*G/30,ce:dt(r.cend),iq:dt(r.iqama),pe:dt(r.probEnd),nitaq:sa&&B+H>=4000}});
+  const y=st?Math.max(0,(today-st)/DAY/365.25):0,base=Math.min(B+H,CFG.cap),old=/قديم|old/i.test(r.gosi||'');
+  const gr=sa?((old?CFG.pOld:CFG.pNew)+CFG.haz+CFG.saned)/100:CFG.haz/100;
+  return {...r,sa,B,H,T,O,G,st,y,base,gosiCo:base*gr,gosiEm:sa?base*((old?CFG.pOld:CFG.pNew)+CFG.saned)/100:0,
+   eos:G*(Math.min(y,5)*.5+Math.max(y-5,0)),leaveL:num(r.leave)*G/30,ce:dt(r.cend),iq:dt(r.iqama),pe:dt(r.probEnd),nitaq:sa&&B+H>=CFG.nitaq}});
 }
 
 function stats(list,extraSa=0,extraSal=0,cutN=0){
  const sa=list.filter(e=>e.sa).length+extraSa,ns=Math.max(0,list.filter(e=>!e.sa).length-cutN);
- const levy=ns>sa?800:700;
+ const levy=ns>sa?CFG.levyHi:CFG.levyLo;
  const nsList=list.filter(e=>!e.sa).sort((a,b)=>a.G-b.G).slice(cutN);
  const sal=list.filter(e=>e.sa).reduce((s,e)=>s+e.G,0)+nsList.reduce((s,e)=>s+e.G,0)+extraSa*extraSal*1.1;
- const gosi=list.filter(e=>e.sa).reduce((s,e)=>s+e.gosiCo,0)+nsList.reduce((s,e)=>s+e.gosiCo,0)+extraSa*Math.min(extraSal,CAP)*.1275;
- const gov=ns*(levy+750/12);
+ const gosi=list.filter(e=>e.sa).reduce((s,e)=>s+e.gosiCo,0)+nsList.reduce((s,e)=>s+e.gosiCo,0)+extraSa*Math.min(extraSal,CFG.cap)*(CFG.pNew+CFG.haz+CFG.saned)/100;
+ const gov=ns*(levy+(CFG.iqama+CFG.permit)/12);
  return {sa,ns,tot:sa+ns,rate:sa+ns?sa/(sa+ns):0,levy,sal,gosi,gov,cost:sal+gosi+gov};
 }
 
@@ -229,7 +243,7 @@ function kpis(){
  const S=stats(E),eos=E.reduce((s,e)=>s+e.eos,0),lv=E.reduce((s,e)=>s+e.leaveL,0),full=E.filter(e=>e.nitaq).length,part=E.filter(e=>e.sa&&!e.nitaq).length;
  $('kpis').innerHTML=`
  <div class="kpi hero2"><span>التكلفة الشهرية الكاملة</span><b>${nf(S.cost)}</b><small>ريال · الرواتب ${nf(S.sal)} + تأمينات ${nf(S.gosi)} + رسوم ${nf(S.gov)}</small></div>
- <div class="kpi"><span>نسبة السعودة (بالعدد)</span><b>${(S.rate*100).toFixed(1)}%</b><small>${S.sa} سعودي من ${S.tot} · ${part?part+' سعودي أجره أقل من 4,000':'كل السعوديين أجرهم 4,000 فأكثر'}</small>
+ <div class="kpi"><span>نسبة السعودة (بالعدد)</span><b>${(S.rate*100).toFixed(1)}%</b><small>${S.sa} سعودي من ${S.tot} · ${part?part+' سعودي أجره أقل من '+nf(CFG.nitaq):'كل السعوديين أجرهم '+nf(CFG.nitaq)+' فأكثر'}</small>
   <div class="meter"><i style="width:${S.rate*100}%;background:var(--sa)"></i><i style="flex:1;background:var(--nsa)"></i></div></div>
  <div class="kpi"><span>التزام نهاية الخدمة المتراكم</span><b>${nf(eos)}</b><small>ريال لو انتهت كل العقود اليوم (المادة 84)</small></div>
  <div class="kpi"><span>التزام أرصدة الإجازات</span><b>${nf(lv)}</b><small>ريال · ${nf(E.reduce((s,e)=>s+num(e.leave),0))} يوم رصيد غير مستخدم</small></div>`;
@@ -242,7 +256,7 @@ function alerts(){
   if(e.ce){const n=dd(e.ce);if(n<=90)A.push({k:'c',n,s:n<0||n<=(e.sa?60:30)?'crit':'warn',t:n<0?'عقد منتهي':'عقد ينتهي',e,m:n<0?'انتهى ولم يُجدد':'راجع التجديد أو الإشعار قبل الموعد'})}
   if(e.iq){const n=dd(e.iq);if(n<=90)A.push({k:'i',n,s:n<=30?'crit':'warn',t:n<0?'إقامة منتهية':'إقامة تنتهي',e,m:'جدّد الإقامة ورخصة العمل من قوى'})}
   if(e.pe){const n=dd(e.pe);if(n>=0&&n<=30)A.push({k:'p',n,s:'warn',t:'نهاية فترة التجربة',e,m:'قرر التثبيت أو الإنهاء قبل حد 180 يوماً'})}
-  if(e.sa&&!e.nitaq)A.push({k:'n',n:999,s:'info',t:'أجر أقل من 4,000',e,m:'قد لا يُحتسب كاملاً في نطاقات'});
+  if(e.sa&&!e.nitaq)A.push({k:'n',n:999,s:'info',t:'أجر أقل من '+nf(CFG.nitaq),e,m:'قد لا يُحتسب كاملاً في نطاقات'});
   if(num(e.leave)>30)A.push({k:'l',n:998,s:'info',t:'رصيد إجازة مرتفع',e,m:num(e.leave)+' يوم متراكم'});
  });
  A.sort((a,b)=>a.n-b.n);
@@ -303,26 +317,69 @@ $('th').addEventListener('click',e=>{const t=e.target.closest('th');if(!t)return
 $('prn').addEventListener('click',()=>{try{window.print()}catch(e){}});
 
 /* القالب والرفع */
+const SYN={name:['الاسم','اسم الموظف','الاسم الكامل','اسم','name','employee name','full name','employee'],
+ dept:['القسم','الادارة','الإدارة','قسم','department','dept','division'],
+ title:['المسمى','المسمى الوظيفي','الوظيفة','المهنة','job title','title','position','occupation','job'],
+ nat:['الجنسية','nationality','nat','citizenship'],gender:['الجنس','النوع','gender','sex'],
+ start:['تاريخ المباشرة','تاريخ التعيين','تاريخ الالتحاق','بداية العمل','تاريخ بداية العمل','المباشرة','join date','joining date','hire date','start date','date of joining','doj'],
+ cend:['نهاية العقد','تاريخ نهاية العقد','انتهاء العقد','contract end','contract end date','contract expiry'],
+ iqama:['انتهاء الإقامة','تاريخ انتهاء الإقامة','انتهاء الاقامة','الإقامة','iqama expiry','iqama expiry date','residence expiry','iqama'],
+ probEnd:['نهاية التجربة','نهاية فترة التجربة','probation end','probation end date'],
+ basic:['الأساسي','الراتب الأساسي','الأجر الأساسي','basic','basic salary','basic pay'],
+ housing:['السكن','بدل السكن','housing','housing allowance'],
+ transport:['النقل','بدل النقل','المواصلات','بدل المواصلات','transport','transportation','transportation allowance'],
+ other:['بدلات أخرى','بدلات','other allowances','other','allowances'],
+ gross:['الإجمالي','الراتب الإجمالي','إجمالي الراتب','الراتب','gross','gross salary','total salary','salary'],
+ gosi:['نظام التأمينات','gosi system','gosi'],leave:['رصيد الإجازة','رصيد الإجازات','رصيد الاجازة','الرصيد','leave balance','vacation balance','annual leave balance']};
+const norm=x=>String(x??'').toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\s_\-:./()]+/g,'');
+const NS=Object.entries(SYN).flatMap(([k,a])=>a.map(w=>[norm(w),k])).sort((a,b)=>b[0].length-a[0].length);
+function matchCol(h){const n=norm(h);if(!n)return null;for(const [w,k] of NS)if(n===w)return k;for(const [w,k] of NS)if(w.length>3&&n.includes(w))return k;return null}
+function fromGrid(g){
+ let best=-1,bi=0;g.slice(0,15).forEach((r,i)=>{const c=new Set(r.map(matchCol).filter(Boolean)).size;if(c>best){best=c;bi=i}});
+ const H=g[bi]||[],keys=[],used=new Set();H.forEach((h,i)=>{const k=matchCol(h);keys[i]=k&&!used.has(k)?(used.add(k),k):null});
+ const rows=g.slice(bi+1).filter(r=>r.some(v=>v!==''&&v!=null)).map(r=>{const o={};keys.forEach((k,i)=>{if(k){const v=r[i];o[k]=v instanceof Date?ymd(v):v}});
+  if(!num(o.basic)&&num(o.gross)){o.basic=num(o.gross);o._g=1}return o}).filter(o=>o.name||num(o.basic));
+ return {rows,found:[...used],score:best};
+}
+function report(fn,res,cut){
+ const need=['name','dept','nat','start','basic','housing'],miss=need.filter(k=>!res.found.includes(k)).map(k=>COLS.find(c=>c[0]===k)[1]);
+ const g=res.rows.some(r=>r._g);
+ $('src').innerHTML=`<span class="pill ok">${esc(fn)}</span><span>${E.length} موظف · تعرّفت على ${res.found.length} عمود${miss.length?' · ناقص: '+esc(miss.join('، ')):''}${g?' · ما لقيت عمود الأساسي فاعتبرت الإجمالي أساسي':''}. بياناتك محفوظة في هذا الجهاز فقط ولم تُرسل لأي جهة.</span>`;
+ buyBar(cut);
+}
+function buyBar(cut){
+ const m=encodeURIComponent('السلام عليكم، أبي أشتري النسخة الكاملة من لوحة الموارد البشرية');
+ $('buy').innerHTML=!FULL&&cut?`<div class="buy"><span>النسخة التجريبية تعرض أول ${LIMIT} موظفين من أصل ${cut}. النسخة الكاملة بدون حد، ودفعة وحدة مدى الحياة.</span><a href="https://wa.me/${WA}?text=${m}">اشترِ النسخة الكاملة</a></div>`:'';
+}
 const MAP={};COLS.forEach(([k,v])=>{MAP[v]=k;MAP[k]=k});
 $('tpl').addEventListener('click',()=>{
- const rows=[COLS.map(c=>c[1]),...RAW.slice(0,3).map(r=>COLS.map(([k])=>r[k]??''))];
+ const rows=[COLS.map(c=>c[1]),...sample().slice(0,3).map(r=>COLS.map(([k])=>r[k]??''))];
  if(window.XLSX){const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=COLS.map(()=>({wch:16}));const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'الموظفين');XLSX.writeFile(wb,'قالب-الموظفين.xlsx')}
  else{const csv='﻿'+rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='قالب-الموظفين.csv';a.click()}
 });
+function load(rows,fn,res){let cut=0;if(!FULL&&rows.length>LIMIT){cut=rows.length;rows=rows.slice(0,LIMIT)}RAW=rows;all();report(fn,res,cut);
+ try{localStorage.setItem(SK+'.data',JSON.stringify({fn,rows,found:res.found,cut}))}catch(e){}}
 $('file').addEventListener('change',async e=>{
  const f=e.target.files[0];if(!f)return;
  try{
-  let rows;
-  if(window.XLSX){const wb=XLSX.read(await f.arrayBuffer(),{cellDates:true});rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''})}
-  else{const t=await f.text();const [h,...ls]=t.replace(/^﻿/,'').split(/\r?\n/).filter(Boolean).map(l=>l.split(',').map(x=>x.replace(/^"|"$/g,'')));rows=ls.map(l=>Object.fromEntries(h.map((k,i)=>[k,l[i]])))}
-  const mapped=rows.map(r=>{const o={};for(const [k,v] of Object.entries(r)){const kk=MAP[String(k).trim()];if(kk)o[kk]=v instanceof Date?ymd(v):v}return o});
-  if(!mapped.length||!mapped.some(r=>r.basic))throw 0;
-  RAW=mapped;all();
-  $('src').innerHTML=`<span class="pill ok">ملفك</span><span>${esc(f.name)} · ${E.length} موظف. الحسابات تمت داخل متصفحك ولم تُرسل بياناتك لأي جهة.</span>`;
- }catch(err){$('src').innerHTML=`<span class="pill">تعذّر قراءة الملف</span><span>تأكد أن أعمدة الملف مطابقة للقالب، ثم ارفعه مرة ثانية.</span>`}
+  let res;
+  if(window.XLSX){const wb=XLSX.read(await f.arrayBuffer(),{cellDates:true});
+   res=wb.SheetNames.map(n=>fromGrid(XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:''}))).sort((a,b)=>b.score-a.score||b.rows.length-a.rows.length)[0]}
+  else{const t=await f.text();res=fromGrid(t.replace(/^﻿/,'').split(/\r?\n/).filter(Boolean).map(l=>l.split(',').map(x=>x.replace(/^"|"$/g,''))))}
+  if(!res||!res.rows.length||!res.found.includes('basic'))throw 0;
+  load(res.rows,f.name,res);
+ }catch(err){$('src').innerHTML=`<span class="pill">تعذّر قراءة الملف</span><span>ما لقيت عمود الراتب أو أسماء الموظفين. تأكد أن أول صف فيه عناوين الأعمدة، أو حمّل القالب واستخدمه.</span>`}
  e.target.value='';
 });
-all();
+function cfgUI(){$('cg').innerHTML=Object.keys(DEF).map(k=>`<label>${CL[k]}<input type="number" step="any" data-k="${k}" value="${CFG[k]}"></label>`).join('')}
+$('cg').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const v=parseFloat(e.target.value);if(isNaN(v))return;CFG[k]=v;try{localStorage.setItem(SK+'.cfg',JSON.stringify(CFG))}catch(_){}all()});
+$('cfgR').addEventListener('click',()=>{CFG={...DEF};try{localStorage.removeItem(SK+'.cfg')}catch(_){}cfgUI();all()});
+$('clr').addEventListener('click',()=>{try{localStorage.removeItem(SK+'.data')}catch(_){}RAW=sample();all();$('buy').innerHTML='';$('src').innerHTML='<span class="pill">بيانات تجريبية</span><span>انمسحت بياناتك من هذا الجهاز. اللوحة تعرض الآن موظفين وهميين.</span>'});
+$('ver').textContent=FULL?'النسخة الكاملة':'نسخة تجريبية · حتى '+LIMIT+' موظفين';
+cfgUI();
+let saved=null;try{saved=JSON.parse(localStorage.getItem(SK+'.data')||'null')}catch(e){}
+if(saved&&saved.rows&&saved.rows.length){RAW=saved.rows;all();report(saved.fn,{rows:saved.rows,found:saved.found||[]},saved.cut||0)}
+else all();
 }
 </script>
 </body>
